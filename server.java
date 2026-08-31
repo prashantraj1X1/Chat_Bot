@@ -25,8 +25,10 @@ class server {
         server = new Serversocket(); // socket with port no and storing the value in socket int b
     }
     public void startReading() {
-        // thread to read the data from the clien
+        // thread to read the data from the client
         Runnable r1=()->{
+            System.out.println("reader is started");
+             
             while(true)
             {
                 try{
@@ -35,7 +37,7 @@ class server {
                     System.out.println("client Terminated the chat ");
                     break;
                 }
-                System.out.println("Client :"+msg);   
+                System.out.println("Client : "+msg);   
             } catch(Exception e){
                 e.printStackTrace();
             }
@@ -54,7 +56,8 @@ class server {
             out.println(content);
             out.flush();
         }catch(Exception e){
-            e.printStackTrace();
+           // e.printStackTrace();
+           System.out.println("Connection Closed");
         }
     }
     };  
@@ -63,6 +66,6 @@ class server {
 
     public static void main(String[] args) {
         System.out.println("this is to start the  server");
-        new server();// obj. of server
+        new server();// obj. of server....calling the constructor
     }
 }

@@ -31,7 +31,7 @@ public class client {
                   System.out.println("Server  Terminated the chat ");
                   break;
                }
-               System.out.println("Server :" + msg);
+               System.out.println("Server :  " + msg);
             } catch (Exception e) {
                e.printStackTrace();
             }
